@@ -1,0 +1,21 @@
+seed 10000 seat 0: win 0 | tp 1024 vs 5204 | greenhouses 0 | atmos 0 | rovers 5
+seed 10000 seat 1: win 0 | tp 1024 vs 4622 | greenhouses 0 | atmos 0 | rovers 5
+seed 10001 seat 0: win 0 | tp 1024 vs 7344 | greenhouses 0 | atmos 0 | rovers 5
+seed 10001 seat 1: win 0 | tp 1024 vs 5620 | greenhouses 0 | atmos 0 | rovers 5
+seed 10002 seat 0: win 0 | tp 1024 vs 9688 | greenhouses 0 | atmos 0 | rovers 5
+seed 10002 seat 1: win 0 | tp 1024 vs 9630 | greenhouses 0 | atmos 0 | rovers 5
+seed 10003 seat 0: win 0 | tp 1024 vs 10100 | greenhouses 0 | atmos 0 | rovers 5
+seed 10003 seat 1: win 0 | tp 1024 vs 9878 | greenhouses 0 | atmos 0 | rovers 5
+seed 10004 seat 0: win 0 | tp 1024 vs 5900 | greenhouses 0 | atmos 0 | rovers 5
+seed 10004 seat 1: win 0 | tp 1024 vs 7928 | greenhouses 0 | atmos 0 | rovers 5
+seed 10005 seat 0: win 0 | tp 1024 vs 10146 | greenhouses 0 | atmos 0 | rovers 5
+seed 10005 seat 1: win 0 | tp 1024 vs 1024 | greenhouses 0 | atmos 0 | rovers 5
+seed 10006 seat 0: win 0 | tp 1024 vs 1024 | greenhouses 0 | atmos 0 | rovers 5
+seed 10006 seat 1: win 0 | tp 1024 vs 1024 | greenhouses 0 | atmos 0 | rovers 5
+seed 10007 seat 0: win 0 | tp 1024 vs 11378 | greenhouses 0 | atmos 0 | rovers 5
+seed 10007 seat 1: win 0 | tp 1024 vs 10170 | greenhouses 0 | atmos 0 | rovers 5
+seed 10008 seat 0: win 0 | tp 1024 vs 11134 | greenhouses 0 | atmos 0 | rovers 5
+seed 10008 seat 1: win 0 | tp 1024 vs 11858 | greenhouses 0 | atmos 0 | rovers 5
+seed 10009 seat 0: win 0 | tp 1024 vs 11180 | greenhouses 0 | atmos 0 | rovers 5
+seed 10009 seat 1: win 0 | tp 1024 vs 11410 | greenhouses 0 | atmos 0 | rovers 5
+wins 0/20 (0%), 95% interval [0.00, 0.16] | mean margin -6789 -> runs/s5_reward/eval_val.json

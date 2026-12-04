@@ -1,0 +1,20 @@
+{
+  "git_commit": "4eb8c0b3bae32aa2817fe012bbda095cc5bd16e7",
+  "git_dirty": true,
+  "git_changed_files": [
+    ".gitignore",
+    "README.md",
+    "bundle_files/",
+    "checks.py",
+    "configs/",
+    "evaluate.py",
+    "evaluate_checkpoints.py",
+    "make_bundle.py",
+    "rovers/",
+    "train.py"
+  ],
+  "started": "2026-12-04 05:45:14",
+  "device": "mps",
+  "torch": "2.15.0",
+  "python": "3.12.16"
+}
