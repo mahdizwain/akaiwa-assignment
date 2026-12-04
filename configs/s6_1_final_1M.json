@@ -1,0 +1,19 @@
+{
+  "name": "s6_1_final_1M",
+  "total_steps": 1000000,
+  "num_envs": 16,
+  "lr": 0.0003,
+  "lr_decay": true,
+  "obs": "full",
+  "memory": true,
+  "actions": "full11",
+  "masks": true,
+  "spawn": "learned",
+  "net": "tile",
+  "channels": 32,
+  "blocks": 4,
+  "loss": "rover",
+  "reward": "potential",
+  "random_seat": true,
+  "tp_weight": 0.02
+}

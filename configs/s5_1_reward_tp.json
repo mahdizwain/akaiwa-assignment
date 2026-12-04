@@ -1,0 +1,15 @@
+{
+  "name": "s5_1_reward_tp",
+  "total_steps": 1000000,
+  "obs": "full",
+  "memory": true,
+  "actions": "base10",
+  "masks": true,
+  "spawn": "learned",
+  "net": "tile",
+  "channels": 32,
+  "blocks": 4,
+  "loss": "rover",
+  "reward": "potential",
+  "tp_weight": 0.02
+}

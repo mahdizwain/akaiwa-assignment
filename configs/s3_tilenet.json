@@ -1,0 +1,14 @@
+{
+  "name": "s3_tilenet",
+  "total_steps": 1000000,
+  "obs": "full",
+  "memory": true,
+  "actions": "base10",
+  "masks": true,
+  "spawn": "scripted",
+  "net": "tile",
+  "channels": 32,
+  "blocks": 4,
+  "loss": "rover",
+  "reward": "baseline"
+}

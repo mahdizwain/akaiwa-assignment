@@ -1,0 +1,19 @@
+{
+  "name": "B_no_memory",
+  "total_steps": 8000000,
+  "num_envs": 16,
+  "lr": 0.0003,
+  "lr_decay": true,
+  "obs": "full",
+  "memory": false,
+  "actions": "full11",
+  "masks": true,
+  "spawn": "learned",
+  "net": "tile",
+  "channels": 32,
+  "blocks": 4,
+  "loss": "rover",
+  "reward": "baseline",
+  "random_seat": true,
+  "sample_actions": false
+}

@@ -1,0 +1,12 @@
+{
+  "name": "s2_masks",
+  "total_steps": 1000000,
+  "obs": "full",
+  "memory": true,
+  "actions": "base10",
+  "masks": true,
+  "spawn": "scripted",
+  "net": "slot",
+  "loss": "team",
+  "reward": "baseline"
+}

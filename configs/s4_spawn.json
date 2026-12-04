@@ -1,0 +1,14 @@
+{
+  "name": "s4_spawn",
+  "total_steps": 1000000,
+  "obs": "full",
+  "memory": true,
+  "actions": "base10",
+  "masks": true,
+  "spawn": "learned",
+  "net": "tile",
+  "channels": 32,
+  "blocks": 4,
+  "loss": "rover",
+  "reward": "baseline"
+}

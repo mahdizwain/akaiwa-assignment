@@ -1,0 +1,11 @@
+{
+  "name": "C_baseline_8M",
+  "total_steps": 8000000,
+  "obs": "base12",
+  "actions": "base10",
+  "masks": false,
+  "spawn": "scripted",
+  "net": "slot",
+  "loss": "team",
+  "reward": "baseline"
+}
