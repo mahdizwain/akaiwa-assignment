@@ -76,10 +76,14 @@ def main():
     ap.add_argument("--sample", action="store_true",
                     help="diagnostic: draw actions from the policy instead of taking the most likely one")
     ap.add_argument("--greedy", action="store_true", help="the default; kept for old commands")
+    ap.add_argument("--play-config", help="JSON of fields to override at play time, "
+                                          "e.g. configs/play_rules.json (as in the bundle)")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
     cfg = Config.load(run_dir / "config.json")
+    if args.play_config:
+        cfg = cfg.with_overrides(args.play_config)
     cfg.random_seat = False              # the seat is set per game below
     cfg.opp_aggressive_frac = 0.0        # evaluate against the standard RulesBot
     sample = args.sample and not args.greedy
@@ -98,12 +102,14 @@ def main():
             r = results[-1]
             print(f"seed {seed} seat {seat}: win {int(r['win'])} | tp {r['tp']:.0f} "
                   f"vs {r['enemy_tp']:.0f} | greenhouses {r['greenhouses']} | "
-                  f"atmos {r['atmos']} | rovers {r['max_rovers']}", flush=True)
+                  f"atmos {r['atmos']} | rovers {r['max_rovers']} | "
+                  f"transfers {r['transfer']} | spawns {r['spawns']}", flush=True)
 
     wins = int(sum(r["win"] for r in results))
     lo, hi = wilson(wins, len(results))
     summary = {
         "checkpoint": args.checkpoint, "mode": "sampled" if sample else "greedy",
+        "play_config": args.play_config, "first_seed": args.first_seed,
         "games": len(results), "wins": wins,
         "win_rate": wins / len(results), "wilson_95": [lo, hi],
         "mean_tp": float(np.mean([r["tp"] for r in results])),

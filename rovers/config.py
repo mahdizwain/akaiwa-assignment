@@ -94,5 +94,15 @@ class Config:
             raise ValueError(f"unknown config keys: {sorted(unknown)}")
         return Config(**data)
 
+    def with_overrides(self, path: str | Path) -> "Config":
+        """A copy with some fields replaced from a JSON file, e.g. the
+        play-time rules (configs/play_rules.json) added to a trained run."""
+        data = json.loads(Path(path).read_text())
+        known = {f.name for f in dataclasses.fields(Config)}
+        unknown = set(data) - known
+        if unknown:
+            raise ValueError(f"unknown config keys: {sorted(unknown)}")
+        return dataclasses.replace(self, **data)
+
     def save(self, path: str | Path) -> None:
         Path(path).write_text(json.dumps(dataclasses.asdict(self), indent=2) + "\n")
