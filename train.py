@@ -11,6 +11,9 @@ The config decides every design choice, including the loss:
 
 Output in runs/<name>/: config.json, meta.json, log.csv, model.pt (latest),
 checkpoints/step_XXXXXXXX.pt (every cfg.ckpt_every steps).
+
+A continuation run sets cfg.init_checkpoint: it starts from those weights
+(with a fresh optimizer) and counts its steps from 0.
 """
 
 from __future__ import annotations
@@ -36,7 +39,7 @@ LOG_FIELDS = [
     "ep_margin", "ep_stage", "ep_greenhouses", "ep_atmos", "ep_max_rovers",
     "ep_spawns", "ep_mine", "ep_transfer", "ep_build", "ep_move", "ep_noop",
     "ep_invalid_share", "pg_loss", "v_loss", "entropy", "approx_kl", "clip_frac",
-    "explained_var", "lr",
+    "explained_var", "lr", "ent_coef",
 ]
 EPISODE_KEYS = ["return", "win", "tp", "enemy_tp", "margin", "stage", "greenhouses",
                 "atmos", "max_rovers", "spawns", "mine", "transfer", "build", "move",
@@ -129,6 +132,10 @@ def main():
     envs = [TeamEnv(cfg, seed=cfg.seed * 1000 + i) for i in range(cfg.num_envs)]
     obs = [env.reset() for env in envs]
     net = build_net(cfg).to(device)
+    if cfg.init_checkpoint:
+        # a continuation: start from the weights of an earlier run
+        net.load_state_dict(torch.load(cfg.init_checkpoint, map_location=device))
+        print(f"starting from {cfg.init_checkpoint}")
     optimizer = torch.optim.Adam(net.parameters(), lr=cfg.lr, eps=1e-5)
     learned_spawn = cfg.spawn == "learned"
 
@@ -160,9 +167,15 @@ def main():
         csv.writer(f).writerow(MATCH_FIELDS)
 
     for update in range(1, num_updates + 1):
+        done_frac = (update - 1) / num_updates          # share of the run already done
         if cfg.lr_decay:
             for group in optimizer.param_groups:
-                group["lr"] = cfg.lr * (1.0 - (update - 1) / num_updates)
+                group["lr"] = cfg.lr * (1.0 - done_frac)
+
+        # entropy weight: constant, or falling linearly to cfg.ent_coef_end
+        ent_coef = cfg.ent_coef
+        if cfg.ent_coef_end is not None:
+            ent_coef = cfg.ent_coef + done_frac * (cfg.ent_coef_end - cfg.ent_coef)
 
         # ---------------- 1. collect a rollout -----------------------------
         for t in range(T):
@@ -263,7 +276,7 @@ def main():
                         ent_bonus = ent_bonus + ent_s.mean()
 
                 v_loss = 0.5 * ((value - f_ret[mb]) ** 2).mean()
-                loss = pg_loss - cfg.ent_coef * ent_bonus + cfg.vf_coef * v_loss
+                loss = pg_loss - ent_coef * ent_bonus + cfg.vf_coef * v_loss
 
                 optimizer.zero_grad()
                 loss.backward()
@@ -286,7 +299,7 @@ def main():
         row = [global_step, sps, len(recent)] + [ep[k] for k in EPISODE_KEYS]
         row += [float(np.mean(stats[k])) for k in ("pg_loss", "v_loss", "entropy",
                                                   "approx_kl", "clip_frac")]
-        row += [explained, optimizer.param_groups[0]["lr"]]
+        row += [explained, optimizer.param_groups[0]["lr"], ent_coef]
         with open(log_path, "a", newline="") as f:
             csv.writer(f).writerow([f"{v:.5g}" if isinstance(v, float) else v for v in row])
 

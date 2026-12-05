@@ -1,5 +1,5 @@
 """Run configuration: every design decision is one field, so that the test
-runs (S0-S6.1), the final run and the ablation differ only in their JSON file.
+runs (S0-S6.2), the final run and the ablation differ only in their JSON file.
 """
 
 from __future__ import annotations
@@ -27,8 +27,12 @@ class Config:
     epochs: int = 3
     minibatches: int = 8
     ent_coef: float = 0.01
+    ent_coef_end: float | None = None # if set, the entropy weight falls linearly
+                                      # from ent_coef to this value over the run
     vf_coef: float = 0.5
     max_grad_norm: float = 0.5
+    init_checkpoint: str = ""         # if set, start from these weights instead of
+                                      # a fresh network (a continuation run)
     loss: str = "team"                # "team": one ratio over all slots (baseline)
                                       # "rover": one clipped ratio per live rover
 

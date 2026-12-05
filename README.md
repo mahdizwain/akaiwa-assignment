@@ -31,7 +31,8 @@ A learned team agent for Akaiwa, trained with PPO against the scripted RulesBot.
 | `s5_1_reward_tp` | S5 with the terraform term restored (`tp_weight` 0.02) |
 | `s6_1_final_1M` | S6 with the terraform term restored (also failed; kept for reference) |
 | `s6_2_final_1M` | the full design with the baseline reward: `A_final` at 1M steps |
-| `A_final` | the full design (adds 11 actions, learned spawning, 16 games, 8M steps; baseline reward) |
+| `A_final` | the full design (adds 11 actions, learned spawning, 16 games, 8M steps; baseline reward). Learns in training, but greedy play is stuck (one greenhouse, no spawning) at every checkpoint; kept for reference |
+| `A1_continue_lowent` | continuation of `A_final` from its 4.25M checkpoint: 1.5M more steps with the entropy weight falling from 0.01 to 0, so that greedy play follows the learned strategy |
 | `B_no_memory` | `A_final` without the map memory (the ablation) |
 | `C_baseline_8M` | the baseline's design for 8M steps (comparison) |
 

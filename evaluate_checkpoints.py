@@ -27,7 +27,8 @@ from rovers.env import TeamEnv
 from rovers.networks import build_net
 
 FIELDS = ["step", "checkpoint", "games", "wins", "win_rate", "wilson_low", "wilson_high",
-          "mean_tp", "mean_enemy_tp", "mean_margin", "mean_greenhouses", "mean_atmos"]
+          "mean_tp", "mean_enemy_tp", "mean_margin", "mean_greenhouses", "mean_atmos",
+          "mean_max_rovers"]
 
 
 def main():
@@ -68,10 +69,12 @@ def main():
 
         step = int(path.stem.split("_")[1])
         row = [step, path.name, len(results), wins, wins / len(results), low, high,
-               mean("tp"), mean("enemy_tp"), mean("margin"), mean("greenhouses"), mean("atmos")]
+               mean("tp"), mean("enemy_tp"), mean("margin"), mean("greenhouses"), mean("atmos"),
+               mean("max_rovers")]
         with open(out_path, "a", newline="") as f:
             csv.writer(f).writerow([f"{v:.4g}" if isinstance(v, float) else v for v in row])
-        print(f"{path.name}: wins {wins}/{len(results)} | margin {mean('margin'):.0f}", flush=True)
+        print(f"{path.name}: wins {wins}/{len(results)} | tp {mean('tp'):.0f} | "
+              f"margin {mean('margin'):.0f} | rovers {mean('max_rovers'):.1f}", flush=True)
 
     print(f"-> {out_path}")
 

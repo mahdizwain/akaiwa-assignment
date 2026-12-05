@@ -1,0 +1,23 @@
+{
+  "name": "A1_continue_lowent",
+  "seed": 1,
+  "init_checkpoint": "runs/A_final/checkpoints/step_04251648.pt",
+  "total_steps": 1500000,
+  "num_envs": 16,
+  "lr": 0.00014,
+  "lr_decay": true,
+  "ent_coef": 0.01,
+  "ent_coef_end": 0.0,
+  "obs": "full",
+  "memory": true,
+  "actions": "full11",
+  "masks": true,
+  "spawn": "learned",
+  "net": "tile",
+  "channels": 32,
+  "blocks": 4,
+  "loss": "rover",
+  "reward": "baseline",
+  "random_seat": true,
+  "sample_actions": false
+}
