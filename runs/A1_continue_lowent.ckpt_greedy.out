@@ -1,0 +1,7 @@
+step_00253952.pt: wins 2/20 | tp 2672 | margin -5538 | rovers 2.0
+step_00503808.pt: wins 0/20 | tp 2672 | margin -6203 | rovers 2.0
+step_00753664.pt: wins 1/20 | tp 2672 | margin -5933 | rovers 2.0
+step_01003520.pt: wins 1/20 | tp 2672 | margin -5933 | rovers 2.0
+step_01253376.pt: wins 1/20 | tp 2672 | margin -5940 | rovers 2.0
+step_01499136.pt: wins 1/20 | tp 2864 | margin -5606 | rovers 2.0
+-> runs/A1_continue_lowent/checkpoint_evals.csv
