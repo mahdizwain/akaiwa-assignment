@@ -1,0 +1,5 @@
+step_00253952.pt: wins 4/20 | tp 5482 | margin -3177 | rovers 3.1
+step_00503808.pt: wins 5/20 | tp 6635 | margin -2036 | rovers 3.1
+step_00753664.pt: wins 4/20 | tp 6162 | margin -2792 | rovers 3.2
+step_00999424.pt: wins 6/20 | tp 6946 | margin -2007 | rovers 3.4
+-> runs/s7_1_safety_1M/checkpoint_evals.csv
