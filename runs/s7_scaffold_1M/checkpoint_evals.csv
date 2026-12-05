@@ -1,0 +1,5 @@
+step,checkpoint,games,wins,win_rate,wilson_low,wilson_high,mean_tp,mean_enemy_tp,mean_margin,mean_greenhouses,mean_atmos,mean_max_rovers
+253952,step_00253952.pt,20,1,0.05,0.008881,0.2361,2672,8586,-5914,1,0,3
+503808,step_00503808.pt,20,0,0,0,0.1611,1078,7721,-6643,0.05,0,3
+753664,step_00753664.pt,20,1,0.05,0.008881,0.2361,2870,8586,-5716,1.2,0,3.3
+999424,step_00999424.pt,20,0,0,0,0.1611,2745,8764,-6019,1.05,0,3.05
