@@ -58,6 +58,11 @@ class Encoder:
         self.distance = np.ones((n, n), dtype=np.float32)         # path distance plane
         self._distance_key = None
 
+        # where each rover came from with its last move (-1 = unknown);
+        # used by the no-backtrack mask of the movement scaffolding
+        self.own_pos = None
+        self.last_cell = np.full((self.max_units, 2), -1, dtype=np.int64)
+
     def update(self, obs: dict) -> None:
         """Read one observation into the memory and the per-step facts."""
         visible = np.asarray(obs["sensor_mask"], dtype=bool)
@@ -116,11 +121,25 @@ class Encoder:
         mask = np.asarray(obs["units_mask"], dtype=bool)
 
         # own rovers, indexed by their slot (0..15)
-        self.own_live = mask[me].copy()
-        self.own_pos = np.where(self.own_live[:, None], pos[me], -1).astype(np.int64)
+        live = mask[me].copy()
+        new_pos = np.where(live[:, None], pos[me], -1).astype(np.int64)
+
+        # remember the cell a rover left when it moved; forget it for empty slots
+        if self.own_pos is not None:
+            moved = live & self.own_live & np.any(new_pos != self.own_pos, axis=1)
+            self.last_cell[moved] = self.own_pos[moved]
+        self.last_cell[~live] = -1
+
+        self.own_live = live
+        self.own_pos = new_pos
         self.own_hp = np.where(self.own_live, stat[me, :, 0], 0)
         self.own_ice = np.where(self.own_live, stat[me, :, 1], 0)
         self.own_ore = np.where(self.own_live, stat[me, :, 2], 0)
+
+        # tiles that hold one of our rovers
+        self.own_here = np.zeros((n, n), dtype=bool)
+        for slot in np.flatnonzero(live):
+            self.own_here[new_pos[slot, 0], new_pos[slot, 1]] = True
 
         # tiles that hold any visible unit, and visible enemy rovers
         self.occupied = np.zeros((n, n), dtype=bool)

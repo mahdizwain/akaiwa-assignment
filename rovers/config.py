@@ -45,6 +45,8 @@ class Config:
     # --- actions ----------------------------------------------------------
     actions: str = "base10"           # "base10" (baseline) or "full11" (+habitat)
     masks: bool = False               # apply invalid-action masks to the policy
+    move_scaffold: bool = False       # movement scaffolding (needs masks): no move onto
+                                      # a teammate, no move straight back
     spawn: str = "scripted"           # "scripted" (baseline rule) or "learned"
     spawn_target: int = 8             # scripted rule: spawn while fewer rovers
 

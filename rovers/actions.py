@@ -4,6 +4,8 @@ For each rover the policy picks an index into an action set
 (constants.ACTION_SETS). This module
 
     1. computes which indices do something in the current state (masks),
+       plus, if cfg.move_scaffold, two movement rules that stop the loops a
+       greedy policy falls into (see no_backtrack and action_is_valid),
     2. turns the chosen indices into engine commands [code, dx, dy]; a build
        action gets its tile from a simple rule, and each tile and each unit
        of metal/water is reserved so two rovers never claim the same one,
@@ -38,6 +40,8 @@ def rover_masks(enc, action_set: str) -> np.ndarray:
         cargo = int(enc.own_ice[slot] + enc.own_ore[slot])
         for i, code in enumerate(codes):
             masks[slot, i] = action_is_valid(enc, code, x, y, cargo, free)
+        if enc.cfg.move_scaffold:
+            no_backtrack(enc, masks[slot], codes, slot, x, y)
     return masks
 
 
@@ -50,6 +54,8 @@ def action_is_valid(enc, code: int, x: int, y: int, cargo: int, free: np.ndarray
     if code in MOVE_DELTAS:
         dx, dy = MOVE_DELTAS[code]
         tx, ty = (x + dx) % n, (y + dy) % n
+        if enc.cfg.move_scaffold and enc.own_here[tx, ty]:
+            return False                 # a teammate stands there (stops deadlocks and swaps)
         return enc.terrain[tx, ty] != CRATER and not enc.blocked[tx, ty]
 
     if code == A_MINE:
@@ -66,6 +72,22 @@ def action_is_valid(enc, code: int, x: int, y: int, cargo: int, free: np.ndarray
                 and find_build_tile(enc, x, y, btype, free, set()) is not None)
 
     return False
+
+
+def no_backtrack(enc, row: np.ndarray, codes, slot: int, x: int, y: int) -> None:
+    """Movement scaffolding: forbid the move straight back to the cell the
+    rover just left, unless it is the rover's only valid move (a dead end).
+    A greedy policy sees the same state again after going back, so without
+    this rule it can step back and forth forever. Changes `row` in place."""
+    lx, ly = enc.last_cell[slot]
+    if lx < 0:
+        return
+    n = enc.n
+    moves = [i for i, code in enumerate(codes) if code in MOVE_DELTAS and row[i]]
+    for i in moves:
+        dx, dy = MOVE_DELTAS[codes[i]]
+        if ((x + dx) % n, (y + dy) % n) == (lx, ly) and len(moves) > 1:
+            row[i] = False
 
 
 def spawn_mask(enc) -> np.ndarray:
