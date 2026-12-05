@@ -1,0 +1,9 @@
+{
+  "what": "akaiwa/kits/ppo unchanged (copy in agent/ppo), default settings",
+  "command": "cd ppo && python train.py --out ../runs/baseline_shipped/model.pt --log ../runs/baseline_shipped/log.csv",
+  "git_commit": "0df2070b533cb202b56db4fa541eb4402404e026",
+  "git_dirty": false,
+  "started": "2026-12-05 18:30:38",
+  "torch": "2.15.0",
+  "python": "3.12.16"
+}
