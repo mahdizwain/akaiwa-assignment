@@ -47,6 +47,11 @@ class Config:
     masks: bool = False               # apply invalid-action masks to the policy
     move_scaffold: bool = False       # movement scaffolding (needs masks): no move onto
                                       # a teammate, no move straight back
+    no_idle: bool = False             # (needs masks) "do nothing" only when a rover
+                                      # has no other valid action
+    stuck_turns: int = 0              # stuck-breaker, 0 = off: a rover whose cargo has
+                                      # not changed for this many turns follows a
+                                      # scripted rule until it mines or unloads
     spawn: str = "scripted"           # "scripted" (baseline rule) or "learned"
     spawn_target: int = 8             # scripted rule: spawn while fewer rovers
 

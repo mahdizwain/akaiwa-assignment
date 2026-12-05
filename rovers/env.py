@@ -59,7 +59,7 @@ class TeamEnv:
 
         self.raw_obs = raw_obs
         self.seed = game_seed
-        self.stats = {"return": 0.0, "decisions": 0, "invalid": 0, "spawns": 0,
+        self.stats = {"return": 0.0, "decisions": 0, "invalid": 0, "spawns": 0, "rescued": 0,
                       "max_rovers": int(self.encoder.own_live.sum()),
                       "noop": 0, "move": 0, "mine": 0, "transfer": 0, "build": 0}
         return self._observe()
@@ -110,6 +110,8 @@ class TeamEnv:
         (Logged in every run, so runs without masks show the waste.)"""
         live = np.flatnonzero(self.encoder.own_live)
         self.stats["decisions"] += len(live)
+        if self.cfg.stuck_turns:            # decisions taken by the stuck-breaker
+            self.stats["rescued"] += int((self.encoder.idle_turns[live] >= self.cfg.stuck_turns).sum())
         self.stats["invalid"] += int((~self.masks[live, choices[live]]).sum())
 
     def _count_issued(self, issued: dict) -> None:

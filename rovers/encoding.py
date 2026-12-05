@@ -63,6 +63,11 @@ class Encoder:
         self.own_pos = None
         self.last_cell = np.full((self.max_units, 2), -1, dtype=np.int64)
 
+        # turns since each rover's cargo last changed (mined or unloaded);
+        # used by the stuck-breaker
+        self.own_cargo = np.zeros(self.max_units, dtype=np.int64)
+        self.idle_turns = np.zeros(self.max_units, dtype=np.int64)
+
     def update(self, obs: dict) -> None:
         """Read one observation into the memory and the per-step facts."""
         visible = np.asarray(obs["sensor_mask"], dtype=bool)
@@ -129,6 +134,13 @@ class Encoder:
             moved = live & self.own_live & np.any(new_pos != self.own_pos, axis=1)
             self.last_cell[moved] = self.own_pos[moved]
         self.last_cell[~live] = -1
+
+        # count turns without a cargo change; a new or empty slot starts at 0
+        cargo = np.where(live, stat[me, :, 1] + stat[me, :, 2], 0).astype(np.int64)
+        if self.own_pos is not None:
+            same = live & self.own_live & (cargo == self.own_cargo)
+            self.idle_turns = np.where(same, self.idle_turns + 1, 0)
+        self.own_cargo = cargo
 
         self.own_live = live
         self.own_pos = new_pos

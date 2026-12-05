@@ -5,7 +5,9 @@ For each rover the policy picks an index into an action set
 
     1. computes which indices do something in the current state (masks),
        plus, if cfg.move_scaffold, two movement rules that stop the loops a
-       greedy policy falls into (see no_backtrack and action_is_valid),
+       greedy policy falls into (see no_backtrack and action_is_valid);
+       if cfg.no_idle, "do nothing" only when nothing else is valid; and if
+       cfg.stuck_turns, a scripted stuck-breaker (see rescue_action),
     2. turns the chosen indices into engine commands [code, dx, dy]; a build
        action gets its tile from a simple rule, and each tile and each unit
        of metal/water is reserved so two rovers never claim the same one,
@@ -21,7 +23,9 @@ import numpy as np
 from .constants import (
     A_MINE, A_NOOP, A_TRANSFER, ACTION_SETS, BUILD_TYPE, COST_KEYS, CRATER,
     HABITAT, HABITAT_SPAN, ICE, MIN_STAGE, MOVE_DELTAS, NEIGHBOURS8, ORE, PLAIN,
+    UNSEEN,
 )
+from .encoding import torus_bfs
 
 
 # ----------------------------------------------------------------------
@@ -42,6 +46,18 @@ def rover_masks(enc, action_set: str) -> np.ndarray:
             masks[slot, i] = action_is_valid(enc, code, x, y, cargo, free)
         if enc.cfg.move_scaffold:
             no_backtrack(enc, masks[slot], codes, slot, x, y)
+
+        # no idling: "do nothing" only if it is the only valid action
+        noop = codes.index(A_NOOP)
+        if enc.cfg.no_idle and masks[slot].sum() > 1:
+            masks[slot, noop] = False
+
+        # stuck-breaker: the mask allows exactly one action, chosen by a
+        # script, so the policy (greedy or sampled) must take it
+        if enc.cfg.stuck_turns and enc.idle_turns[slot] >= enc.cfg.stuck_turns:
+            forced = rescue_action(enc, masks[slot], codes, x, y, cargo)
+            masks[slot] = False
+            masks[slot, forced] = True
     return masks
 
 
@@ -88,6 +104,47 @@ def no_backtrack(enc, row: np.ndarray, codes, slot: int, x: int, y: int) -> None
         dx, dy = MOVE_DELTAS[codes[i]]
         if ((x + dx) % n, (y + dy) % n) == (lx, ly) and len(moves) > 1:
             row[i] = False
+
+
+def rescue_action(enc, row: np.ndarray, codes, x: int, y: int, cargo: int) -> int:
+    """Stuck-breaker (scripted safety net). For a rover whose cargo has not
+    changed for cfg.stuck_turns turns: unload if it can, else mine if it
+    can, else take the valid move that brings it closest to home (if it
+    carries cargo) or to the nearest known ice/ore (unexplored tiles if none
+    is known). It stays in control until the rover's cargo changes.
+    Returns an index into `codes` that `row` marks as valid."""
+    index = {code: i for i, code in enumerate(codes)}
+    if row[index[A_TRANSFER]]:
+        return index[A_TRANSFER]
+    if row[index[A_MINE]]:
+        return index[A_MINE]
+
+    home, resource = rescue_fields(enc)
+    target = home if cargo > 0 else resource
+    n = enc.n
+    best, best_dist = None, None
+    for code, (dx, dy) in MOVE_DELTAS.items():
+        i = index[code]
+        d = target[(x + dx) % n, (y + dy) % n]
+        if row[i] and (best_dist is None or d < best_dist):
+            best, best_dist = i, d
+    if best is not None:
+        return best
+    return int(np.flatnonzero(row)[0])          # no move possible: any valid action
+
+
+def rescue_fields(enc) -> tuple[np.ndarray, np.ndarray]:
+    """Path distances to our habitat and to the nearest known ice/ore,
+    computed once per step and only when a rover needs them."""
+    if getattr(enc, "_rescue_step", None) != enc.step:
+        passable = (enc.terrain != CRATER) & ~enc.blocked
+        resources = (enc.terrain == ICE) | (enc.terrain == ORE)
+        if not resources.any():
+            resources = enc.terrain == UNSEEN   # explore instead
+        enc._rescue_fields = (torus_bfs(enc.own_habitat, passable),
+                              torus_bfs(resources, passable))
+        enc._rescue_step = enc.step
+    return enc._rescue_fields
 
 
 def spawn_mask(enc) -> np.ndarray:

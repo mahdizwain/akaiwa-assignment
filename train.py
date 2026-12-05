@@ -38,17 +38,17 @@ LOG_FIELDS = [
     "global_step", "sps", "episodes", "ep_return", "ep_win", "ep_tp", "ep_enemy_tp",
     "ep_margin", "ep_stage", "ep_greenhouses", "ep_atmos", "ep_max_rovers",
     "ep_spawns", "ep_mine", "ep_transfer", "ep_build", "ep_move", "ep_noop",
-    "ep_invalid_share", "pg_loss", "v_loss", "entropy", "approx_kl", "clip_frac",
+    "ep_invalid_share", "ep_rescued", "pg_loss", "v_loss", "entropy", "approx_kl", "clip_frac",
     "explained_var", "lr", "ent_coef",
 ]
 EPISODE_KEYS = ["return", "win", "tp", "enemy_tp", "margin", "stage", "greenhouses",
                 "atmos", "max_rovers", "spawns", "mine", "transfer", "build", "move",
-                "noop", "invalid_share"]
+                "noop", "invalid_share", "rescued"]
 # episodes.csv: one row per finished match, for analysis beyond the 20-match averages
 MATCH_FIELDS = ["global_step", "game", "seed", "seat", "steps", "win", "return", "tp",
                 "enemy_tp", "margin", "stage", "greenhouses", "atmos", "solars", "habitats",
                 "max_rovers", "spawns", "mine", "transfer", "build", "move", "noop",
-                "decisions", "invalid", "invalid_share"]
+                "decisions", "invalid", "invalid_share", "rescued"]
 
 
 def pick_device(name: str) -> torch.device:

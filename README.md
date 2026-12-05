@@ -34,6 +34,7 @@ A learned team agent for Akaiwa, trained with PPO against the scripted RulesBot.
 | `A_final` | the full design (adds 11 actions, learned spawning, 16 games, 8M steps; baseline reward). Learns in training, but greedy play is stuck (one greenhouse, no spawning) at every checkpoint; kept for reference |
 | `A1_continue_lowent` | continuation of `A_final` from its 4.25M checkpoint: 1.5M more steps with the entropy weight falling from 0.01 to 0, so that greedy play follows the learned strategy |
 | `s7_scaffold_1M` | S6.2 with scripted spawning (the baseline's rule) and movement scaffolding (no move onto a teammate, no move straight back), against greedy play getting stuck in loops |
+| `s7_1_safety_1M` | S7 plus two safety rules: no "do nothing" while another action is valid, and a scripted stuck-breaker (a rover whose cargo has not changed for 30 turns goes to unload, mine, or the nearest ice/ore until its cargo changes) |
 | `B_no_memory` | `A_final` without the map memory (the ablation) |
 | `C_baseline_8M` | the baseline's design for 8M steps (comparison) |
 

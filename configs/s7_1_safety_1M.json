@@ -1,0 +1,21 @@
+{
+  "name": "s7_1_safety_1M",
+  "total_steps": 1000000,
+  "num_envs": 16,
+  "lr": 0.0003,
+  "lr_decay": true,
+  "obs": "full",
+  "memory": true,
+  "actions": "full11",
+  "masks": true,
+  "move_scaffold": true,
+  "no_idle": true,
+  "stuck_turns": 30,
+  "spawn": "scripted",
+  "net": "tile",
+  "channels": 32,
+  "blocks": 4,
+  "loss": "rover",
+  "reward": "baseline",
+  "random_seat": true
+}
