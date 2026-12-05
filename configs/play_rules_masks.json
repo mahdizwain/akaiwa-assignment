@@ -1,0 +1,7 @@
+{
+  "masks": true,
+  "move_scaffold": true,
+  "no_idle": true,
+  "stuck_turns": 30,
+  "spawn": "scripted"
+}

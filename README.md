@@ -40,6 +40,19 @@ A learned team agent for Akaiwa, trained with PPO against the scripted RulesBot.
 | `B_no_memory` | `A_final` without the map memory (the ablation) |
 | `C_baseline_8M` | the baseline's design for 8M steps (comparison) |
 
+## Environment
+
+Python 3.12.16 with `torch==2.15.0` and `numpy==2.5.5` (`requirements.txt`), and the akaiwa engine
+from its repository at commit `a8b892b` (`pip install -e ../akaiwa`). The evaluation Docker image
+has the same Python, torch (CPU build) and numpy versions.
+
+Training is seeded (`seed` in the config: torch, numpy, every game's map and the opponent).
+Re-running a config on the same hardware and versions reproduces `log.csv` and `episodes.csv`
+exactly, except the speed column: checked for run A's first 32,768 steps on Apple Silicon (`mps`),
+and for repeated short runs on `mps` and on `cpu`. A different device or library version gives
+slightly different numbers from the first update on, so results then match statistically, not
+line by line.
+
 ## Commands
 
 ```bash

@@ -1,0 +1,8 @@
+# Versions used for every run in runs/ (each run's meta.json records them too).
+# Python 3.12.16, macOS on Apple Silicon (training device "mps").
+# The evaluation Docker image has the same versions (torch CPU build).
+torch==2.15.0
+numpy==2.5.5
+# akaiwa (the engine) is not on PyPI: install it from the akaiwa repository,
+# commit a8b892b (package version 0.1.0):
+#   pip install -e ../akaiwa
