@@ -39,6 +39,7 @@ A learned team agent for Akaiwa, trained with PPO against the scripted RulesBot.
 | `s7_1_safety_1M` | S7 plus two safety rules: no "do nothing" while another action is valid, and a scripted stuck-breaker (a rover whose cargo has not changed for 30 turns goes to unload, mine, or the nearest ice/ore until its cargo changes) |
 | `B_no_memory` | `A_final` without the map memory (the ablation) |
 | `C_baseline_8M` | the baseline's design for 8M steps (comparison) |
+| `D_slotnet` | `A_final` with the baseline's network (SlotNet): the network ablation |
 
 ## Environment
 
