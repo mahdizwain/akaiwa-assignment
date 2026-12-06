@@ -16,5 +16,4 @@ __pycache__/
 bundles/
 
 # replays of the bundle evaluation (large; regenerate with evaluate_bundle.py)
-runs/*/test_bundle/replays/
-runs/*/test_bundle_rules/replays/
+runs/*/test_bundle*/replays/

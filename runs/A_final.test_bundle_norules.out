@@ -1,0 +1,43 @@
+seed 20000 seat 0: win 0 | tp 2996 vs 11246 | move 1659 mine 43 transfer 2 build 2 spawn 0 | max step 0.87s
+seed 20000 seat 1: win 0 | tp 2672 vs 11872 | move 1411 mine 102 transfer 4 build 1 spawn 0 | max step 0.62s
+seed 20001 seat 0: win 0 | tp 2672 vs 10518 | move 1396 mine 25 transfer 0 build 1 spawn 0 | max step 0.85s
+seed 20001 seat 1: win 0 | tp 2672 vs 11178 | move 1174 mine 42 transfer 1 build 1 spawn 0 | max step 0.68s
+seed 20002 seat 0: win 0 | tp 2858 vs 4558 | move 1419 mine 150 transfer 3 build 2 spawn 0 | max step 0.84s
+seed 20002 seat 1: win 0 | tp 2672 vs 5700 | move 1385 mine 150 transfer 1 build 1 spawn 0 | max step 0.67s
+seed 20003 seat 0: win 0 | tp 2672 vs 5310 | move 1458 mine 113 transfer 1 build 1 spawn 0 | max step 0.65s
+seed 20003 seat 1: win 0 | tp 2672 vs 5120 | move 1393 mine 100 transfer 0 build 1 spawn 0 | max step 0.63s
+seed 20004 seat 0: win 0 | tp 2672 vs 11202 | move 1125 mine 34 transfer 0 build 1 spawn 0 | max step 0.67s
+seed 20004 seat 1: win 0 | tp 2672 vs 11460 | move 1956 mine 34 transfer 2 build 1 spawn 0 | max step 0.58s
+seed 20005 seat 0: win 0 | tp 2762 vs 11180 | move 1137 mine 84 transfer 2 build 2 spawn 0 | max step 0.59s
+seed 20005 seat 1: win 0 | tp 2962 vs 11432 | move 1081 mine 76 transfer 2 build 2 spawn 0 | max step 0.57s
+seed 20006 seat 0: win 0 | tp 2672 vs 4526 | move 1743 mine 17 transfer 0 build 1 spawn 0 | max step 0.68s
+seed 20006 seat 1: win 0 | tp 2672 vs 4666 | move 1722 mine 98 transfer 1 build 1 spawn 0 | max step 0.67s
+seed 20007 seat 0: win 0 | tp 2672 vs 4840 | move 1763 mine 67 transfer 0 build 1 spawn 0 | max step 0.61s
+seed 20007 seat 1: win 0 | tp 2888 vs 8528 | move 1805 mine 184 transfer 3 build 2 spawn 0 | max step 0.62s
+seed 20008 seat 0: win 0 | tp 2672 vs 10502 | move 1529 mine 38 transfer 0 build 1 spawn 0 | max step 0.65s
+seed 20008 seat 1: win 0 | tp 2922 vs 11434 | move 1330 mine 113 transfer 3 build 2 spawn 0 | max step 0.60s
+seed 20009 seat 0: win 0 | tp 2672 vs 4666 | move 1754 mine 100 transfer 2 build 1 spawn 0 | max step 0.65s
+seed 20009 seat 1: win 0 | tp 2672 vs 6620 | move 1218 mine 67 transfer 1 build 1 spawn 0 | max step 0.66s
+seed 20010 seat 0: win 0 | tp 2672 vs 4614 | move 1341 mine 50 transfer 0 build 1 spawn 0 | max step 0.65s
+seed 20010 seat 1: win 0 | tp 2672 vs 8456 | move 1337 mine 34 transfer 0 build 1 spawn 0 | max step 0.66s
+seed 20011 seat 0: win 0 | tp 2672 vs 4740 | move 1478 mine 13 transfer 1 build 1 spawn 0 | max step 0.64s
+seed 20011 seat 1: win 0 | tp 2672 vs 4920 | move 1630 mine 100 transfer 0 build 1 spawn 0 | max step 0.66s
+seed 20012 seat 0: win 0 | tp 2672 vs 11284 | move 1581 mine 42 transfer 1 build 1 spawn 0 | max step 0.69s
+seed 20012 seat 1: win 1 | tp 2672 vs 1024 | move 1926 mine 0 transfer 0 build 1 spawn 0 | max step 0.67s
+seed 20013 seat 0: win 0 | tp 2786 vs 4546 | move 1215 mine 195 transfer 4 build 2 spawn 0 | max step 0.71s
+seed 20013 seat 1: win 0 | tp 2672 vs 6128 | move 1643 mine 151 transfer 2 build 1 spawn 0 | max step 0.63s
+seed 20014 seat 0: win 0 | tp 2672 vs 11350 | move 1924 mine 50 transfer 1 build 1 spawn 0 | max step 0.67s
+seed 20014 seat 1: win 0 | tp 2672 vs 9916 | move 1271 mine 0 transfer 0 build 1 spawn 0 | max step 0.65s
+seed 20015 seat 0: win 0 | tp 2672 vs 11082 | move 1321 mine 17 transfer 0 build 1 spawn 0 | max step 0.68s
+seed 20015 seat 1: win 0 | tp 2672 vs 12080 | move 1065 mine 51 transfer 1 build 1 spawn 0 | max step 0.69s
+seed 20016 seat 0: win 0 | tp 2672 vs 4610 | move 1706 mine 164 transfer 2 build 1 spawn 0 | max step 0.66s
+seed 20016 seat 1: win 0 | tp 2672 vs 8176 | move 1382 mine 303 transfer 5 build 1 spawn 0 | max step 0.63s
+seed 20017 seat 0: win 0 | tp 2672 vs 10432 | move 1461 mine 50 transfer 0 build 1 spawn 0 | max step 0.67s
+seed 20017 seat 1: win 0 | tp 2672 vs 10270 | move 1259 mine 26 transfer 0 build 1 spawn 0 | max step 0.63s
+seed 20018 seat 0: win 0 | tp 2672 vs 11234 | move 1496 mine 68 transfer 4 build 1 spawn 0 | max step 0.78s
+seed 20018 seat 1: win 0 | tp 3168 vs 11522 | move 1439 mine 85 transfer 3 build 2 spawn 0 | max step 0.64s
+seed 20019 seat 0: win 0 | tp 2672 vs 11154 | move 1078 mine 103 transfer 3 build 1 spawn 0 | max step 0.78s
+seed 20019 seat 1: win 0 | tp 3062 vs 10162 | move 1413 mine 101 transfer 3 build 2 spawn 0 | max step 0.61s
+wins 1/40 (2%), 95% interval [0.00, 0.13] | tp 2731 vs 8356
+matches with each action: {'move': 40, 'mine': 38, 'transfer': 26, 'build': 40, 'spawn': 0} (of 40)
+max step 0.87s | min overage left 60.0s | frozen 0 | stderr in 0 matches
