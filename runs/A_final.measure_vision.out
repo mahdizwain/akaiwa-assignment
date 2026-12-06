@@ -1,0 +1,10 @@
+seed 10000 seat 0: win 1 | tp 15754
+seed 10000 seat 1: win 1 | tp 12806
+seed 10001 seat 0: win 1 | tp 13496
+seed 10001 seat 1: win 1 | tp 9382
+seed 10002 seat 0: win 0 | tp 6848
+seed 10002 seat 1: win 0 | tp 9030
+seed 10003 seat 0: win 1 | tp 19914
+seed 10003 seat 1: win 1 | tp 12112
+visible now: 32% of the map | known in memory: 96%
+48304 rover-steps: nearest ice/ore at the same distance with or without memory 97% | memory knows a closer one 3% | none in view 0%

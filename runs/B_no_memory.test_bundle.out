@@ -1,0 +1,43 @@
+seed 20000 seat 0: win 1 | tp 15564 vs 11246 | move 5553 mine 956 transfer 59 build 13 spawn 5 | max step 1.12s
+seed 20000 seat 1: win 1 | tp 13046 vs 11528 | move 6516 mine 1056 transfer 60 build 18 spawn 6 | max step 0.72s
+seed 20001 seat 0: win 1 | tp 15862 vs 10518 | move 4197 mine 1342 transfer 59 build 17 spawn 4 | max step 1.12s
+seed 20001 seat 1: win 1 | tp 14810 vs 11178 | move 5383 mine 1217 transfer 52 build 13 spawn 5 | max step 0.75s
+seed 20002 seat 0: win 1 | tp 10352 vs 4558 | move 2794 mine 2027 transfer 58 build 9 spawn 3 | max step 1.12s
+seed 20002 seat 1: win 1 | tp 9716 vs 5642 | move 3484 mine 2085 transfer 56 build 9 spawn 4 | max step 0.72s
+seed 20003 seat 0: win 1 | tp 6408 vs 5310 | move 1975 mine 1040 transfer 42 build 8 spawn 1 | max step 0.84s
+seed 20003 seat 1: win 1 | tp 12620 vs 4318 | move 3697 mine 1944 transfer 64 build 13 spawn 4 | max step 0.69s
+seed 20004 seat 0: win 1 | tp 13654 vs 11202 | move 4234 mine 1421 transfer 79 build 15 spawn 4 | max step 0.82s
+seed 20004 seat 1: win 1 | tp 21388 vs 11460 | move 5800 mine 1612 transfer 90 build 20 spawn 6 | max step 0.72s
+seed 20005 seat 0: win 1 | tp 11908 vs 10948 | move 4376 mine 1544 transfer 67 build 14 spawn 5 | max step 0.82s
+seed 20005 seat 1: win 1 | tp 19936 vs 11432 | move 5584 mine 1986 transfer 89 build 21 spawn 6 | max step 0.72s
+seed 20006 seat 0: win 1 | tp 10630 vs 4526 | move 2549 mine 1351 transfer 41 build 10 spawn 2 | max step 0.90s
+seed 20006 seat 1: win 1 | tp 9784 vs 3808 | move 3938 mine 1718 transfer 58 build 8 spawn 4 | max step 0.70s
+seed 20007 seat 0: win 1 | tp 10604 vs 4840 | move 3608 mine 2060 transfer 68 build 10 spawn 4 | max step 0.85s
+seed 20007 seat 1: win 1 | tp 11862 vs 8476 | move 2986 mine 1759 transfer 52 build 11 spawn 3 | max step 0.69s
+seed 20008 seat 0: win 1 | tp 16528 vs 10502 | move 5172 mine 1971 transfer 82 build 17 spawn 6 | max step 0.80s
+seed 20008 seat 1: win 1 | tp 17046 vs 11188 | move 5690 mine 1882 transfer 78 build 19 spawn 6 | max step 0.69s
+seed 20009 seat 0: win 1 | tp 5616 vs 4666 | move 3160 mine 1395 transfer 63 build 4 spawn 3 | max step 0.81s
+seed 20009 seat 1: win 1 | tp 13880 vs 6620 | move 2778 mine 1979 transfer 54 build 14 spawn 3 | max step 0.70s
+seed 20010 seat 0: win 1 | tp 13372 vs 4482 | move 4564 mine 1971 transfer 53 build 14 spawn 5 | max step 0.94s
+seed 20010 seat 1: win 1 | tp 10060 vs 8456 | move 3220 mine 1598 transfer 54 build 9 spawn 3 | max step 0.73s
+seed 20011 seat 0: win 1 | tp 9716 vs 4740 | move 1912 mine 1110 transfer 34 build 9 spawn 1 | max step 0.81s
+seed 20011 seat 1: win 1 | tp 12172 vs 5710 | move 4468 mine 2015 transfer 61 build 13 spawn 5 | max step 0.74s
+seed 20012 seat 0: win 1 | tp 13564 vs 11102 | move 2084 mine 917 transfer 43 build 13 spawn 1 | max step 0.76s
+seed 20012 seat 1: win 1 | tp 16676 vs 2020 | move 6064 mine 1466 transfer 72 build 24 spawn 6 | max step 0.72s
+seed 20013 seat 0: win 1 | tp 11586 vs 4546 | move 2423 mine 1421 transfer 43 build 11 spawn 2 | max step 0.82s
+seed 20013 seat 1: win 1 | tp 16878 vs 6472 | move 4584 mine 2714 transfer 74 build 20 spawn 6 | max step 0.75s
+seed 20014 seat 0: win 1 | tp 13646 vs 11350 | move 3553 mine 1250 transfer 45 build 13 spawn 3 | max step 0.82s
+seed 20014 seat 1: win 1 | tp 15494 vs 9916 | move 5437 mine 1913 transfer 73 build 18 spawn 6 | max step 0.74s
+seed 20015 seat 0: win 1 | tp 14150 vs 11082 | move 4294 mine 1182 transfer 65 build 12 spawn 4 | max step 0.92s
+seed 20015 seat 1: win 1 | tp 18422 vs 12080 | move 5919 mine 1495 transfer 82 build 21 spawn 6 | max step 0.79s
+seed 20016 seat 0: win 1 | tp 12144 vs 4610 | move 2353 mine 1556 transfer 39 build 12 spawn 2 | max step 0.92s
+seed 20016 seat 1: win 1 | tp 15216 vs 7906 | move 4629 mine 2576 transfer 66 build 18 spawn 6 | max step 0.78s
+seed 20017 seat 0: win 1 | tp 22250 vs 10420 | move 5662 mine 1734 transfer 78 build 23 spawn 6 | max step 0.82s
+seed 20017 seat 1: win 1 | tp 23922 vs 10270 | move 5622 mine 1915 transfer 88 build 23 spawn 6 | max step 0.72s
+seed 20018 seat 0: win 1 | tp 15780 vs 11240 | move 3664 mine 1138 transfer 65 build 15 spawn 3 | max step 0.95s
+seed 20018 seat 1: win 1 | tp 22500 vs 11522 | move 5807 mine 1688 transfer 94 build 23 spawn 6 | max step 0.64s
+seed 20019 seat 0: win 1 | tp 17646 vs 11082 | move 4039 mine 1523 transfer 72 build 21 spawn 4 | max step 0.83s
+seed 20019 seat 1: win 1 | tp 17022 vs 10146 | move 4941 mine 1552 transfer 70 build 18 spawn 5 | max step 0.60s
+wins 40/40 (100%), 95% interval [0.91, 1.00] | tp 14336 vs 8328
+matches with each action: {'move': 40, 'mine': 40, 'transfer': 40, 'build': 40, 'spawn': 40} (of 40)
+max step 1.12s | min overage left 60.0s | frozen 0 | stderr in 0 matches

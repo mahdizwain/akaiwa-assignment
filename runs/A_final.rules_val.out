@@ -1,0 +1,21 @@
+seed 10000 seat 0: win 1 | tp 15754 vs 5596 | greenhouses 17 | atmos 0 | rovers 8 | transfers 76 | spawns 6
+seed 10000 seat 1: win 1 | tp 12806 vs 4622 | greenhouses 14 | atmos 0 | rovers 7 | transfers 58 | spawns 5
+seed 10001 seat 0: win 1 | tp 13496 vs 7368 | greenhouses 12 | atmos 0 | rovers 7 | transfers 59 | spawns 5
+seed 10001 seat 1: win 1 | tp 9382 vs 4012 | greenhouses 9 | atmos 0 | rovers 6 | transfers 54 | spawns 4
+seed 10002 seat 0: win 0 | tp 6848 vs 9498 | greenhouses 6 | atmos 0 | rovers 4 | transfers 40 | spawns 2
+seed 10002 seat 1: win 0 | tp 9030 vs 9630 | greenhouses 10 | atmos 0 | rovers 6 | transfers 56 | spawns 4
+seed 10003 seat 0: win 1 | tp 19914 vs 10100 | greenhouses 22 | atmos 0 | rovers 8 | transfers 84 | spawns 6
+seed 10003 seat 1: win 1 | tp 12112 vs 10210 | greenhouses 13 | atmos 0 | rovers 5 | transfers 52 | spawns 3
+seed 10004 seat 0: win 1 | tp 14614 vs 6400 | greenhouses 14 | atmos 0 | rovers 8 | transfers 63 | spawns 6
+seed 10004 seat 1: win 1 | tp 9922 vs 4660 | greenhouses 11 | atmos 0 | rovers 6 | transfers 55 | spawns 4
+seed 10005 seat 0: win 1 | tp 11718 vs 9578 | greenhouses 12 | atmos 0 | rovers 4 | transfers 45 | spawns 2
+seed 10005 seat 1: win 1 | tp 19158 vs 9114 | greenhouses 19 | atmos 0 | rovers 8 | transfers 74 | spawns 6
+seed 10006 seat 0: win 1 | tp 10924 vs 7780 | greenhouses 10 | atmos 0 | rovers 8 | transfers 75 | spawns 6
+seed 10006 seat 1: win 1 | tp 10502 vs 5818 | greenhouses 12 | atmos 0 | rovers 8 | transfers 77 | spawns 6
+seed 10007 seat 0: win 1 | tp 16714 vs 11340 | greenhouses 17 | atmos 0 | rovers 8 | transfers 83 | spawns 6
+seed 10007 seat 1: win 1 | tp 11548 vs 10170 | greenhouses 12 | atmos 0 | rovers 6 | transfers 57 | spawns 4
+seed 10008 seat 0: win 1 | tp 17012 vs 11134 | greenhouses 18 | atmos 0 | rovers 8 | transfers 85 | spawns 6
+seed 10008 seat 1: win 1 | tp 21354 vs 11858 | greenhouses 22 | atmos 0 | rovers 7 | transfers 69 | spawns 5
+seed 10009 seat 0: win 1 | tp 12722 vs 11180 | greenhouses 13 | atmos 0 | rovers 8 | transfers 62 | spawns 6
+seed 10009 seat 1: win 1 | tp 21112 vs 11198 | greenhouses 19 | atmos 0 | rovers 8 | transfers 66 | spawns 6
+wins 18/20 (90%), 95% interval [0.70, 0.97] | mean margin 5269 -> runs/A_final/eval_rules_val.json
