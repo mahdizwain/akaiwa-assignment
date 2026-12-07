@@ -17,3 +17,12 @@ bundles/
 
 # replays of the bundle evaluation (large; regenerate with evaluate_bundle.py)
 runs/*/test_bundle*/replays/
+
+# LaTeX build files of the report (the PDF is kept)
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.toc

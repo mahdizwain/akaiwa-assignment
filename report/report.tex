@@ -1,0 +1,171 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.2em}
+\pagestyle{empty}
+\makeatletter\renewenvironment{center}{\par\vspace{2pt}\centering}{\par\vspace{2pt}}\makeatother
+
+% compact section headings
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-0.9ex}{0.4ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-0.6ex}{0.2ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\begin{document}
+
+%=====================================================================
+% title page
+%=====================================================================
+\begin{titlepage}
+\centering
+\vspace*{5cm}
+{\LARGE\bfseries Assignment 2 Report\par}
+\vspace{2cm}
+{\large Mahdi M. Zwain\par}
+\vspace{0.4cm}
+{\large NEPTUN code: \textbf{A9JTVP}\par}
+\vspace{0.4cm}
+{\large Collective Intelligence, Autumn 2026\par}
+{\large ELTE, Faculty of Informatics\par}
+
+\vspace{2cm}
+\begin{minipage}{0.6\linewidth}
+\tableofcontents
+\end{minipage}
+
+\vfill
+\end{titlepage}
+
+%=====================================================================
+% page 1: the agent
+%=====================================================================
+\section*{Summary}
+\addcontentsline{toc}{section}{Summary}
+
+I improved the baseline across the following dimensions:
+\begin{itemize}
+  \item \textbf{Network:} a fully convolutional network. Each rover reads its action logits at its own tile. The network runs once per step on the whole map, so all rovers share one network and one pass, and a summary of the whole map is added to every tile. This is the neural feature extractor over the observation.
+  \item \textbf{Observation encoding:} wider, since more planes are used (31 instead of 12), including memory planes.
+  \item \textbf{Action interface:} I limit the potential action outputs of the policy to the possible actions only (action masks).
+  \item \textbf{Training regime:} one clipped PPO ratio per rover instead of one per team, 16 parallel games, a falling learning rate, and 8 million steps.
+  \item \textbf{Macro structure:} greedy play is used as required. However, I added some heuristics, which are simple rules that rescue a rover when it gets stuck in a loop or stands still. The rules act only at play time. Spawning uses the baseline's rule.
+\end{itemize}
+Things I didn't change:
+\begin{itemize}
+  \item \textbf{Reward design:} stayed exactly the same. A potential-based reward (resources, building production and rovers) didn't work, so I kept the baseline reward.
+\end{itemize}
+Two ablations, both recommended by the assignment prompt:
+\begin{itemize}
+  \item \textbf{Run B} (without memory) gave very similar results, indicating that the memory didn't play much of a role. Possible cause: the team already sees what it needs most of the time, which is the area around its rovers and buildings.
+  \item \textbf{Run D} (the baseline's network) showed that my network produced a substantial improvement.
+\end{itemize}
+\textbf{Result:} on 40 fresh test matches against \texttt{kits/rules}, my agent wins 38. The shipped baseline wins 0.
+
+\section{Architecture and feature extractor}
+
+The baseline shrinks the $32\times32$ map to $8\times8$, then one dense layer holds 89.5\,\% of its 589{,}041 weights. It outputs 16 fixed rover slots, and a slot does not know where its rover stands.
+My network keeps the map shape: a stride-2 convolution to $16\times16$, four residual blocks of two $3\times3$ convolutions (32 channels), and a transposed convolution back to $32\times32$, plus a $1\times1$ shortcut from the input planes. All convolutions wrap around the edge, because the map is a torus. The mean and maximum of every feature map and the scalars pass through a small network, and the result is added to every tile. A $1\times1$ convolution gives 11 action logits on every tile, and one team critic reads the global summary. The network has 113{,}806 weights.
+
+\section{Partial observability}
+
+Vision reaches a few tiles around each rover and building, and the engine forgets a tile when it leaves vision. My agent keeps a map memory across steps. Terrain never changes, so the last seen value is exact, and the map is symmetric, so one sighting fills four tiles (0 wrong tiles against the true map). An age plane tells how old each memory is, enemy buildings keep their last seen type, and enemy rovers leave a fading trace. The play-time rules also keep state: each rover's last tile and how long its cargo has not changed.
+
+\section{Reward}
+
+I kept the baseline reward: $r = 0.01\max(0,\Delta\text{cargo}) + 0.02\,\Delta(\text{water}+\text{metal}) + 0.02\max(0,\Delta\text{TP}-\text{habitats}) + 0.5\,\Delta\text{stage}$, plus 10 times the rank reward at the end ($\gamma=0.999$).
+The potential-based reward adds up to the same total in every match, so before the agent can win there was no signal: in 4 of 4 test runs it never built anything, also with a terraform-point term added back.
+
+\section{What differs from the baseline and why}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\toprule
+Part & Change & Why\\
+\midrule
+Network & fully convolutional, logits per tile & a pattern learned in one place works everywhere; empty slots add nothing (ablation D)\\
+Observation & 31 planes with memory (baseline: 12) & building types, ice and ore apart, distance to home, and state across steps (as required by the assignment)\\
+Masks & only possible actions & without masks, about half of the choices do nothing\\
+Training & one PPO ratio per rover, 16 games, falling learning rate & one ratio per team mixes all rovers and the noise of empty slots\\
+Play-time rules & no move onto a teammate or straight back, no idling, a stuck-breaker; scripted spawning & greedy play repeats the same action in the same state, so rovers looped\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+%=====================================================================
+% page 2: training and results
+%=====================================================================
+\section{Training setup}
+
+\begin{itemize}
+  \item \textbf{PPO vs.\ RulesBot:} 16 parallel games of 256 steps per update, 3 epochs, 8 minibatches, clip 0.2, $\gamma=0.999$, $\lambda=0.95$, entropy weight 0.01, learning rate $3\cdot10^{-4}$ falling linearly to 0. New map and random seat each match.
+  \item \textbf{Run A:} 8 million steps in 4.2 hours (Apple M4), with seed 0. The shipped weights are the last checkpoint, with no selection. Entry point: \texttt{python train.py configs/A\_final.json}.
+  \item \textbf{Greedy play first failed:} run A won 1 of 20 greedy validation games at every checkpoint. Rovers ended in states that repeat forever (pushing into a teammate, swapping tiles, standing still). Training samples its actions, which always escapes these states, so training never punished them.
+  \item \textbf{The fix:} since play must be greedy, I added the play-time rules. The main one is a stuck-breaker: it takes over a rover whose cargo has not changed for 30 steps, and makes it unload, mine, or move toward home or the nearest ice/ore.
+\end{itemize}
+
+\section{Learning curves}
+
+\begin{center}
+\includegraphics[width=0.78\linewidth]{../figures/01_learning_curves.png}
+\end{center}
+A and B learn to build after about 1 million steps and peak around 4 million steps, then fall back. D (the baseline's network) learns very little, and C and the shipped baseline never build. More figures are available in the repository.
+
+\section{Evaluation}
+
+Protocol: the submission bundle, played by the engine's match runner inside the evaluation Docker image against \texttt{kits/rules}, greedy, on fresh test seeds 20000--20019 in both seats (40 matches per agent; development used other seeds). Intervals: 95\,\% Wilson.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Agent & Play-time rules & Wins of 40 & Mean TP (ours vs.\ RulesBot)\\
+\midrule
+\textbf{A, my agent (submitted)} & \textbf{yes} & \textbf{38} (0.83--0.99) & \textbf{15{,}158 vs.\ 8{,}311}\\
+A, my agent & no & 1 (0.00--0.13) & 2{,}731 vs.\ 8{,}356\\
+shipped baseline (\texttt{kits/ppo}, 2M steps) & no & 0 (0.00--0.09) & 1{,}354 vs.\ 8{,}324\\
+C, the baseline's design, 8M steps & no & 0 (0.00--0.09) & 1{,}399 vs.\ 8{,}350\\
+C, the baseline's design, 8M steps & yes & 1 (0.00--0.13) & 1{,}667 vs.\ 8{,}380\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rules alone do not win, and my network alone does not win; together they do. My agent used every action type in all 40 matches, and its slowest step took 0.94 seconds.
+
+\section{Ablations}
+
+Each ablation changes one config field of run A, trains for 8 million steps, and uses the same rules and protocol. Each match is compared with A's match on the same seed and seat: an exact sign test on the matches only one of the two won, and a 95\,\% $t$-interval for A's TP minus the other's.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Ablation & Wins of 40 & Only A won / only it won & $p$ & A's TP lead\\
+\midrule
+B, no memory & 40 (0.91--1.00) & 0 / 2 & 0.5 & $+822$ ($-562$ to $+2{,}207$)\\
+D, the baseline's network & 29 (0.57--0.84) & 10 / 1 & 0.012 & $+3{,}318$ ($+1{,}445$ to $+5{,}192$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{D:} my network is significantly better. \textbf{B:} the memory makes no significant difference. About 32\,\% of the map is in view at any moment, and for 97\,\% of rover decisions the nearest ice or ore is the same with or without memory; A's weights with the memory switched off also won 18 of 20 validation games, as with it.
+
+\section{Limitations}
+
+One training seed per run, and one opponent. The rules carry part of the result: D wins 29 of 40 although it barely learned, about 25\,\% of rover decisions and all spawns are scripted, and the rules were added after training. Training TP peaks around 4 million steps and then falls; I did not find the cause. The memory does not help in this game, and the hidden physics parameters are handled only implicitly.
+
+\end{document}

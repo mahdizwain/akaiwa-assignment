@@ -177,7 +177,7 @@ def fig_learning_curves():
     for ax in axes:
         millions(ax)
     axes[0].legend(loc="upper left", fontsize=8)
-    fig.text(0.01, -0.03, "All runs use the baseline's reward. Faint: per update; solid: moving average "
+    fig.text(0.01, -0.09, "All runs use the baseline's reward. Faint: per update; solid: moving average "
              f"over {SMOOTH_STEPS // 1000}k steps. The shipped baseline logs its own 20-match running mean.\n"
              "Grey line: 1,024 TP, the score of a team that builds nothing.",
              fontsize=8, color=TEXT)
