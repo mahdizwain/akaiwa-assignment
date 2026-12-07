@@ -14,6 +14,7 @@ A learned team agent for Akaiwa, trained with PPO against the scripted RulesBot.
 | `make_bundle.py` | builds the submission zip from a run (optionally with play-time rules) |
 | `evaluate_bundle.py` | official evaluation: plays the bundle in the evaluation Docker image against `kits/rules`, reads wins, TP and action counts from the replays |
 | `checks.py` | sanity checks: memory, masks, speed |
+| `make_figures.py` | every figure for the report and slides, from the logs in `runs/` (writes `figures/*.png`) |
 | `measure_vision.py` | how much the map memory knows beyond the current view (explains ablation B) |
 | `configs/` | one JSON file per run; every design decision is a field |
 | `bundle_files/` | `agent.py` of the bundle, and unmodified `main.py` / `kit.py` of the starter kit |

@@ -3,6 +3,7 @@
 # The evaluation Docker image has the same versions (torch CPU build).
 torch==2.15.0
 numpy==2.5.5
+matplotlib==3.11.2      # figures only (make_figures.py), not needed by the bundle
 # akaiwa (the engine) is not on PyPI: install it from the akaiwa repository,
 # commit a8b892b (package version 0.1.0):
 #   pip install -e ../akaiwa
