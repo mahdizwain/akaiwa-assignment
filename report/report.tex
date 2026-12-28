@@ -18,6 +18,7 @@
 \setlength{\emergencystretch}{2em}
 \setlist{nosep,leftmargin=1.2em}
 \pagestyle{empty}
+\newcommand{\req}[1]{{\small\textbf{(#1)}}}
 \makeatletter\renewenvironment{center}{\par\vspace{2pt}\centering}{\par\vspace{2pt}}\makeatother
 
 % compact section headings
@@ -54,16 +55,16 @@
 %=====================================================================
 % page 1: the agent
 %=====================================================================
-\section*{Summary}
-\addcontentsline{toc}{section}{Summary}
+\section*{Summary: what differs from the baseline and why}
+\addcontentsline{toc}{section}{Summary: what differs from the baseline and why}
 
 I improved the baseline across the following dimensions:
 \begin{itemize}
-  \item \textbf{Network:} a fully convolutional network. Each rover reads its action logits at its own tile. The network runs once per step on the whole map, so all rovers share one network and one pass, and a summary of the whole map is added to every tile. This is the neural feature extractor over the observation.
-  \item \textbf{Observation encoding:} wider, since more planes are used (31 instead of 12), including memory planes.
-  \item \textbf{Action interface:} I limit the potential action outputs of the policy to the possible actions only (action masks).
-  \item \textbf{Training regime:} one clipped PPO ratio per rover instead of one per team, 16 parallel games, a falling learning rate, and 8 million steps.
-  \item \textbf{Macro structure:} greedy play is used as required. However, I added some heuristics, which are simple rules that rescue a rover when it gets stuck in a loop or stands still. The rules act only at play time. Spawning uses the baseline's rule.
+  \item \textbf{Network:} a fully convolutional network. Each rover reads its action logits at its own tile. The network runs once per step on the whole map, so all rovers share one network and one pass, and a summary of the whole map is added to every tile. This is the neural feature extractor over the observation. A pattern learned in one place works everywhere, and there are no empty rover slots (ablation D). \req{Neural Extractor and Learned Policy Requirements}
+  \item \textbf{Observation encoding:} wider, since more planes are used (31 instead of 12), including memory planes, building types, ice and ore apart, and the distance to home. \req{Partial Observability and Substantive Difference Requirements}
+  \item \textbf{Action interface:} I limit the potential action outputs of the policy to the possible actions only (action masks). Without masks, about half of the choices do nothing. \req{Full Interface Requirement}
+  \item \textbf{Training regime:} one clipped PPO ratio per rover instead of one per team, 16 parallel games, a falling learning rate, and 8 million steps. One ratio per team mixes all rovers and the noise of empty slots. \req{Substantive Difference Requirement}
+  \item \textbf{Macro structure:} greedy play is used as required. However, I added some heuristics, which are simple rules that rescue a rover when it gets stuck in a loop or stands still. The rules act only at play time. Spawning uses the baseline's rule. \req{Substantive Difference Requirement}
 \end{itemize}
 Things I didn't change:
 \begin{itemize}
@@ -74,12 +75,22 @@ Two ablations, both recommended by the assignment prompt:
   \item \textbf{Run B} (without memory) gave very similar results, indicating that the memory didn't play much of a role. Possible cause: the team already sees what it needs most of the time, which is the area around its rovers and buildings.
   \item \textbf{Run D} (the baseline's network) showed that my network produced a substantial improvement.
 \end{itemize}
-\textbf{Result:} on 40 fresh test matches against \texttt{kits/rules}, my agent wins 38. The shipped baseline wins 0.
+\textbf{Result:} on 40 fresh test matches against \texttt{kits/rules}, my agent wins 38. The shipped baseline wins 0. \req{Evaluation Requirement}
 
 \section{Architecture and feature extractor}
 
-The baseline shrinks the $32\times32$ map to $8\times8$, then one dense layer holds 89.5\,\% of its 589{,}041 weights. It outputs 16 fixed rover slots, and a slot does not know where its rover stands.
-My network keeps the map shape: a stride-2 convolution to $16\times16$, four residual blocks of two $3\times3$ convolutions (32 channels), and a transposed convolution back to $32\times32$, plus a $1\times1$ shortcut from the input planes. All convolutions wrap around the edge, because the map is a torus. The mean and maximum of every feature map and the scalars pass through a small network, and the result is added to every tile. A $1\times1$ convolution gives 11 action logits on every tile, and one team critic reads the global summary. The network has 113{,}806 weights.
+\begin{itemize}
+  \item \textbf{Baseline:} it shrinks the $32\times32$ map to $8\times8$, then one dense layer holds 89.5\,\% of its 589{,}041 weights. It outputs 16 fixed rover slots, and a slot does not know where its rover stands.
+  \item \textbf{My network:} it keeps the map shape: a stride-2 convolution to $16\times16$, four residual blocks of two $3\times3$ convolutions (32 channels), and a transposed convolution back to $32\times32$, plus a $1\times1$ shortcut from the input planes. All convolutions wrap around the edge, because the map is a torus.
+  \item \textbf{Global summary:} the mean and maximum of every feature map and the scalars pass through a small network, and the result is added to every tile.
+  \item \textbf{Outputs:} a $1\times1$ convolution gives 11 action logits on every tile, and one team critic reads the global summary. The network has 113{,}806 weights.
+  \item \textbf{Inputs:} 31 planes. 
+  \begin{itemize}
+  \item[a.] \emph{From the baseline's 12 planes:} ice, ore, crater, dust and unseen terrain, visible now, own rover, and enemy rover now. 
+  \item[b.] \emph{Changed:} terrain is remembered instead of only the current view; own cargo is split into ice and ore; the baseline's 3 building planes become 4 own and 4 remembered enemy building types. 
+  \item[c.] \emph{New:} plain terrain, age, rover hit points, the enemy rover trace, path distance to the nearest own habitat, and 8 scalars copied onto every tile (energy, water, metal, stage, time, day, storm, TP margin; the baseline gives most of these only as scalars).
+  \end{itemize}
+\end{itemize}
 
 \section{Partial observability}
 
@@ -89,23 +100,6 @@ Vision reaches a few tiles around each rover and building, and the engine forget
 
 I kept the baseline reward: $r = 0.01\max(0,\Delta\text{cargo}) + 0.02\,\Delta(\text{water}+\text{metal}) + 0.02\max(0,\Delta\text{TP}-\text{habitats}) + 0.5\,\Delta\text{stage}$, plus 10 times the rank reward at the end ($\gamma=0.999$).
 The potential-based reward adds up to the same total in every match, so before the agent can win there was no signal: in 4 of 4 test runs it never built anything, also with a terraform-point term added back.
-
-\section{What differs from the baseline and why}
-
-\begin{center}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
-\toprule
-Part & Change & Why\\
-\midrule
-Network & fully convolutional, logits per tile & a pattern learned in one place works everywhere; empty slots add nothing (ablation D)\\
-Observation & 31 planes with memory (baseline: 12) & building types, ice and ore apart, distance to home, and state across steps (as required by the assignment)\\
-Masks & only possible actions & without masks, about half of the choices do nothing\\
-Training & one PPO ratio per rover, 16 games, falling learning rate & one ratio per team mixes all rovers and the noise of empty slots\\
-Play-time rules & no move onto a teammate or straight back, no idling, a stuck-breaker; scripted spawning & greedy play repeats the same action in the same state, so rovers looped\\
-\bottomrule
-\end{tabular}
-\end{center}
 
 \newpage
 %=====================================================================
